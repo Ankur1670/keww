@@ -1,0 +1,31 @@
+// ===============================
+// KEEW BRAND COLORS
+// ===============================
+
+$primary: #00034B;
+$secondary: #FF0E2E;
+
+$white: #ffffff;
+$black: #000000;
+
+$text-dark: #151515;
+$text-light: #666666;
+$border-color: #e9e9e9;
+$light-bg: #f7f8fc;
+
+// Gradient inspired by KEEW logo
+$keew-gradient: linear-gradient(90deg, #ff0e2e 0%, #ff4a38 45%, #ff8c38 100%);
+
+// Fonts
+$font-primary: "Montserrat", sans-serif;
+$font-heading: "Rokkitt", serif;
+
+// Container
+$container-width: 1320px;
+
+// Transition
+$transition: all 0.3s ease;
+
+// Shadows
+$shadow-sm: 0 5px 20px rgba(0, 3, 75, 0.08);
+$shadow-md: 0 15px 40px rgba(0, 3, 75, 0.14);

@@ -1,0 +1,26 @@
+@use "./variables" as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin section-padding {
+  padding: 100px 0;
+
+  @media (max-width: 991px) {
+    padding: 75px 0;
+  }
+
+  @media (max-width: 767px) {
+    padding: 55px 0;
+  }
+}
+
+@mixin heading-gradient {
+  background: $keew-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

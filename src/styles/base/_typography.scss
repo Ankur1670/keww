@@ -1,0 +1,65 @@
+@use "../abstracts/variables" as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $primary;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(42px, 5vw, 72px);
+}
+
+h2 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+
+h3 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+h4 {
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+
+h5 {
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+h6 {
+  font-size: 20px;
+}
+
+p {
+  font-family: $font-primary;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: $text-light;
+  margin-bottom: 16px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: $font-primary;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: $secondary;
+  margin-bottom: 10px;
+}
+
+.gradient-text {
+  background: $keew-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

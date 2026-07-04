@@ -1,0 +1,63 @@
+@use "../abstracts/variables" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 25px;
+  border-radius: 4px;
+  font-family: $font-primary;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  transition: $transition;
+}
+
+.btn-primary {
+  position: relative;
+  color: $white;
+  background: $keew-gradient;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 8px 20px rgba(255, 14, 46, 0.25);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $primary;
+    transform: translateX(-101%);
+    transition: $transition;
+    z-index: -1;
+  }
+
+  &:hover {
+    color: $white;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 3, 75, 0.28);
+
+    &::before {
+      transform: translateX(0);
+    }
+  }
+}
+
+.btn-outline-primary {
+  color: $primary;
+  background: transparent;
+  border: 1px solid $primary;
+
+  &:hover {
+    color: $white;
+    background: $primary;
+  }
+}
+
+@media (max-width: 575px) {
+  .btn {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+}

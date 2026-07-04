@@ -1,0 +1,518 @@
+@use "../../styles/abstracts/variables" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+.header-top {
+  background: $primary;
+  color: $white;
+}
+
+.header-top-inner {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $white;
+    font-family: $font-primary;
+    font-size: 13px;
+    font-weight: 500;
+
+    svg {
+      font-size: 15px;
+      color: $white;
+      transition: $transition;
+    }
+
+    &:hover {
+      color: $secondary;
+
+      svg {
+        color: $secondary;
+      }
+    }
+  }
+}
+
+.top-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba($white, 0.35);
+}
+
+.top-socials {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  a {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba($white, 0.35);
+    border-radius: 50%;
+    color: $white;
+    font-size: 12px;
+    transition: $transition;
+
+    &:hover {
+      color: $white;
+      background: $secondary;
+      border-color: $secondary;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .header-top-inner {
+    min-height: 38px;
+  }
+
+  .top-contact {
+    gap: 10px;
+
+    a {
+      font-size: 0;
+
+      svg {
+        font-size: 15px;
+      }
+    }
+  }
+
+  .top-divider {
+    height: 14px;
+  }
+
+  .top-socials {
+    gap: 4px;
+
+    a {
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
+    }
+  }
+}
+.main-navbar {
+  background: $white;
+  border-bottom: 1px solid rgba($primary, 0.08);
+  box-shadow: 0 5px 20px rgba($primary, 0.04);
+}
+
+.navbar-inner {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-image {
+  width: 125px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  > li {
+    position: relative;
+
+    > a {
+      position: relative;
+      display: inline-block;
+      padding: 32px 0;
+      font-family: $font-primary;
+      font-size: 15px;
+      font-weight: 700;
+      color: $primary;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 23px;
+        width: 0;
+        height: 2px;
+        background: $keew-gradient;
+        transition: $transition;
+      }
+
+      &:hover {
+        color: $secondary;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-btn {
+  white-space: nowrap;
+}
+
+.menu-toggle,
+.menu-close {
+  display: none;
+}
+
+.mobile-menu-head,
+.mobile-quote-btn {
+  display: none;
+}
+
+.menu-overlay {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .nav-links {
+    gap: 14px;
+
+    > li > a {
+      font-size: 11px;
+    }
+  }
+
+  .quote-btn {
+    padding: 13px 16px;
+    font-size: 11px;
+  }
+
+  .logo-image {
+    width: 110px;
+  }
+}
+
+@media (max-width: 991px) {
+ 
+  .navbar-inner {
+    min-height: 74px;
+  }
+
+  .logo-image {
+    width: 120px;
+  }
+
+  .quote-btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: $primary;
+    color: $white;
+    font-size: 23px;
+    border-radius: 4px;
+    transition: $transition;
+
+    &:hover {
+      background: $secondary;
+    }
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(360px, 88vw);
+    height: 100vh;
+    display: block;
+    padding: 22px;
+    background: $white;
+    box-shadow: -15px 0 40px rgba($black, 0.15);
+    transition: right 0.35s ease;
+    z-index: 1001;
+    overflow-y: auto;
+
+    &.active {
+      right: 0;
+    }
+  }
+
+  .mobile-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid $border-color;
+
+    span {
+      font-family: $font-heading;
+      font-size: 30px;
+      font-weight: 700;
+      color: $primary;
+    }
+  }
+
+  .menu-close {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    background: $secondary;
+    font-size: 24px;
+    border-radius: 4px;
+  }
+
+  .nav-links {
+    display: block;
+
+    > li {
+      border-bottom: 1px solid $border-color;
+
+      > a:not(.dropdown-parent) {
+        display: block;
+        padding: 14px 4px;
+        font-size: 13px;
+
+        &::after {
+          display: none;
+        }
+
+        &:hover {
+          padding-left: 10px;
+          color: $secondary;
+        }
+      }
+    }
+  }
+
+  .mobile-quote-btn {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: rgba($black, 0.55);
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 575px) {
+  .navbar-inner {
+    min-height: 68px;
+  }
+
+  .logo-image {
+    width: 105px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+  }
+}
+.has-dropdown {
+  position: relative;
+}
+
+.dropdown-parent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 0;
+  font-family: $font-primary;
+  font-size: 15px;
+  font-weight: 700;
+  color: $primary;
+  cursor: pointer;
+}
+
+.dropdown-arrow {
+  flex-shrink: 0;
+  display: none; // desktop pe hidden, mobile media query mein enable hoga
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 50%;
+  background: rgba($primary, 0.06);
+  color: $primary;
+  transition: all 0.3s ease;
+}
+
+.dropdown-parent:hover .dropdown-arrow {
+  background: $secondary;
+  color: $white;
+}
+
+/* Desktop Dropdown */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  background: $white;
+  box-shadow: 0 10px 30px rgba(0, 3, 75, 0.15);
+  border-radius: 8px;
+  min-width: 280px;
+  padding: 18px 0;
+  z-index: 1050;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+/* Hover safety area */
+.has-dropdown::before {
+  content: '';
+  position: absolute;
+  top: 80%;
+  left: -30px;
+  width: calc(100% + 60px);
+  height: 50px;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 12px 28px;
+  font-size: 14.5px;
+  color: $primary;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.dropdown-menu li a:hover {
+  background: rgba($secondary, 0.08);
+  color: $secondary;
+  padding-left: 34px;
+}
+
+/* ==================== MOBILE ==================== */
+@media (max-width: 991px) {
+  .dropdown-parent {
+    padding: 14px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: none;
+    border: none;
+
+    &::after {
+      display: none;
+    }
+
+    &:focus,
+    &:focus-visible,
+    &:active {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  .dropdown-arrow {
+    display: inline-flex !important; // sirf mobile mein visible
+    margin-left: auto !important; // hamesha extreme right pe chipka rahega, kisi bhi cheez se override nahi hoga
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  // Touch devices pe :hover "stuck" ho jata hai tap karne ke baad (laal color/arrow wahi reh jata hai)
+  // Isliye mobile breakpoint ke andar hover-color forcefully reset kar rahe hain
+  .nav-links > li > a:hover,
+  .nav-links > li > a:focus,
+  .nav-links > li > a:active,
+  .dropdown-parent:hover,
+  .dropdown-parent:focus,
+  .dropdown-parent:active {
+    color: $primary !important;
+  }
+
+  .dropdown-parent:hover .dropdown-arrow,
+  .dropdown-parent:focus .dropdown-arrow,
+  .dropdown-parent:active .dropdown-arrow {
+    background: rgba($primary, 0.06) !important;
+    color: $primary !important;
+  }
+
+  .has-dropdown:has(.dropdown-menu.show) .dropdown-arrow {
+    transform: rotate(90deg);
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    background: #f8f9fa;
+    margin: 6px 0 10px 20px;
+    border-radius: 6px;
+    padding: 8px 0;
+    border-left: 4px solid $secondary;
+  }
+
+  .dropdown-menu li a {
+    padding: 12px 20px;
+    font-size: 13.5px;
+  }
+
+  .has-dropdown::before {
+    display: none;
+  }
+}
